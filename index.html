@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    background: radial-gradient(circle at top, #ff758c, #ff7eb3, #ff4b7d);
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+.glow-name {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-top: 20px;
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white, 0 0 20px #ff4b7d; }
+    to { text-shadow: 0 0 30px white, 0 0 60px #ff1e63; }
+}
+
+.buttons {
+    position: relative;
+    width: 400px;
+    height: 150px;
+    margin: 30px auto;
+}
+
+button {
+    position: absolute;
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4b7d;
+    left: 50px;
+    top: 50px;
+}
+
+#noBtn {
+    background: #ff4b7d;
+    color: white;
+    left: 220px;
+    top: 50px;
+}
+
+.message {
+    font-size: 2rem;
+    display: none;
+}
+
+iframe {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question">Will you be my forever Valentine? 💘</h1>
+
+    <div class="buttons" id="buttonContainer">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="loveMessage" class="message">
+        <div class="glow-name">MRUDULA 💕</div>
+        <p>You just made me the happiest man alive! ❤️</p>
+        <p>Haha… you are left with NO other choice 😜</p>
+    </div>
+</div>
+
+<!-- Romantic Music (YouTube Embed Autoplay) -->
+<iframe id="musicFrame"
+src=""
+allow="autoplay">
+</iframe>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const container = document.getElementById("buttonContainer");
+const loveMessage = document.getElementById("loveMessage");
+const question = document.getElementById("question");
+const musicFrame = document.getElementById("musicFrame");
+
+let yesSize = 18;
+
+// Move NO button randomly
+noBtn.addEventListener("mouseenter", () => {
+
+    // Increase YES button size
+    yesSize += 6;
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (12 + yesSize/4) + "px " + (30 + yesSize/4) + "px";
+
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+});
+
+// When YES is clicked
+yesBtn.addEventListener("click", () => {
+
+    question.style.display = "none";
+    container.style.display = "none";
+    loveMessage.style.display = "block";
+
+    // 🎵 Play Romantic Music
+    musicFrame.src = "https://www.youtube.com/embed/izGwDsrQ1eQ?autoplay=1";
+
+    // 🎉 Confetti Rain
+    const duration = 5000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 5,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 }
+        });
+        confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+
+    // 💕 Floating Hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = "24px";
+        heart.style.animation = "floatUp 4s linear forwards";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }, 300);
+});
+
+// Heart animation
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
