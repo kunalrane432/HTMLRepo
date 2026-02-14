@@ -19,15 +19,19 @@ body {
 }
 
 .screen {
-    display: none;
+    position: absolute;
+    width: 90%;
+    max-width: 350px;
+    visibility: hidden;
 }
 
 .active {
-    display: block;
+    visibility: visible;
 }
 
 h1 {
-    font-size: 28px;
+    font-size: 26px;
+    margin-top: 15px;
 }
 
 .buttons {
@@ -44,7 +48,6 @@ button {
     border-radius: 20px;
     border: none;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 .yesBtn {
@@ -107,7 +110,7 @@ button {
 
 <!-- SCREEN 4 -->
 <div class="screen" id="screen4">
-    <div class="tenor-gif-embed" data-postid="15025475" data-share-method="host" data-aspect-ratio="1.30612" data-width="100%"></div>
+    <div class="tenor-gif-embed" data-postid="12554173" data-share-method="host" data-aspect-ratio="1.16788" data-width="100%"></div>
     <h1>Maan ja kitna bhav khoge 😒</h1>
     <div class="buttons">
         <button class="yesBtn" style="left:100px;" onclick="nextScreen(5)">Yes 😌💘</button>
@@ -123,14 +126,14 @@ button {
     </div>
 </div>
 
-<!-- FINAL SCREEN -->
+<!-- FINAL -->
 <div class="screen" id="final">
     <h1 class="glow">MRUDULA 💕</h1>
     <h2>You were never escaping this 😈❤️</h2>
 </div>
 
-<!-- Tenor Script (ONLY ONCE) -->
-<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+<!-- Tenor script only once -->
+<script async src="https://tenor.com/embed.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -138,6 +141,13 @@ button {
 function nextScreen(num) {
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     document.getElementById("screen" + num).classList.add("active");
+
+    // Force Tenor to reload embeds properly
+    setTimeout(() => {
+        if (window.Tenor && window.Tenor.loadEmbeds) {
+            window.Tenor.loadEmbeds();
+        }
+    }, 200);
 }
 
 function finalScreen() {
