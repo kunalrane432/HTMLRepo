@@ -78,6 +78,9 @@ button {
 
 <body>
 
+<!-- Audio Music -->
+<audio id="bgMusic" src="music.mp3" autoplay loop></audio>
+
 <!-- SCREEN 1 -->
 <div class="screen active" id="screen1">
     <div class="tenor-gif-embed" data-postid="17798502693483399117" data-share-method="host" data-aspect-ratio="1" data-width="100%"></div>
@@ -134,10 +137,11 @@ button {
 
 <!-- Tenor script only once -->
 <script async src="https://tenor.com/embed.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <script>
+const music = document.getElementById("bgMusic");
+
 function nextScreen(num) {
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     document.getElementById("screen" + num).classList.add("active");
@@ -159,6 +163,9 @@ function finalScreen() {
         spread: 120,
         origin: { y: 0.6 }
     });
+
+    // Play music if it was paused
+    music.play().catch(() => console.log("Autoplay blocked"));
 }
 </script>
 
