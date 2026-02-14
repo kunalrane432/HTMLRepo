@@ -3,198 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>❤️</title>
+<title>Love Trap 😈💖</title>
 
 <style>
 body {
     margin: 0;
-    padding: 0;
     height: 100vh;
-    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'Segoe UI', sans-serif;
+    background: #f8d7da;
+    font-family: Arial, sans-serif;
     text-align: center;
-    color: white;
-    background: radial-gradient(circle at top, #ff758c, #ff7eb3, #ff4b7d);
+    overflow: hidden;
 }
 
-.container {
-    position: relative;
-    z-index: 2;
+.screen {
+    display: none;
+}
+
+.active {
+    display: block;
 }
 
 h1 {
-    font-size: 2.5rem;
-}
-
-.glow-name {
-    font-size: 4rem;
-    font-weight: bold;
-    margin-top: 20px;
-    animation: glow 1.5s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-    from { text-shadow: 0 0 10px white, 0 0 20px #ff4b7d; }
-    to { text-shadow: 0 0 30px white, 0 0 60px #ff1e63; }
+    font-size: 28px;
 }
 
 .buttons {
     position: relative;
-    width: 400px;
-    height: 150px;
-    margin: 30px auto;
+    width: 300px;
+    height: 120px;
+    margin: 20px auto;
 }
 
 button {
     position: absolute;
-    padding: 12px 30px;
-    font-size: 18px;
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 20px;
     border: none;
-    border-radius: 30px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
-#yesBtn {
+.yesBtn {
+    left: 30px;
+    top: 50px;
     background: white;
-    color: #ff4b7d;
-    left: 50px;
-    top: 50px;
 }
 
-#noBtn {
-    background: #ff4b7d;
+.noBtn {
+    left: 170px;
+    top: 50px;
+    background: #ff4d6d;
     color: white;
-    left: 220px;
-    top: 50px;
 }
 
-.message {
-    font-size: 2rem;
-    display: none;
+.glow {
+    font-size: 45px;
+    font-weight: bold;
+    animation: glow 1.5s infinite alternate;
 }
 
-iframe {
-    display: none;
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 30px red; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h1 id="question">Will you be my forever Valentine? 💘</h1>
-
-    <div class="buttons" id="buttonContainer">
-        <button id="yesBtn">Yes 💖</button>
-        <button id="noBtn">No 🙈</button>
-    </div>
-
-    <div id="loveMessage" class="message">
-        <div class="glow-name">MRUDULA 💕</div>
-        <p>You just made me the happiest man alive! ❤️</p>
-        <p>Haha… you are left with NO other choice 😜</p>
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+    <div class="tenor-gif-embed" data-postid="17798502693483399117" data-share-method="host" data-aspect-ratio="1" data-width="100%"></div>
+    <h1>Do you love me? 🥺</h1>
+    <div class="buttons">
+        <button class="yesBtn" onclick="nextScreen(2)">Yes 💖</button>
+        <button class="noBtn" onclick="nextScreen(2)">No 🙈</button>
     </div>
 </div>
 
-<!-- Romantic Music (YouTube Embed Autoplay) -->
-<iframe id="musicFrame"
-src=""
-allow="autoplay">
-</iframe>
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+    <div class="tenor-gif-embed" data-postid="23427740" data-share-method="host" data-aspect-ratio="1.23552" data-width="100%"></div>
+    <h1>Soch lo ache se 😏</h1>
+    <div class="buttons">
+        <button class="yesBtn" onclick="nextScreen(3)">Yes 😌</button>
+        <button class="noBtn" onclick="nextScreen(3)">No 😶</button>
+    </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+    <div class="tenor-gif-embed" data-postid="9092767863827700387" data-share-method="host" data-aspect-ratio="1" data-width="100%"></div>
+    <h1>Ek aur baar soch lo 😤</h1>
+    <div class="buttons">
+        <button class="yesBtn" onclick="nextScreen(4)">Yes 😭</button>
+        <button class="noBtn" onclick="nextScreen(4)">No 😈</button>
+    </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+    <div class="tenor-gif-embed" data-postid="15025475" data-share-method="host" data-aspect-ratio="1.30612" data-width="100%"></div>
+    <h1>Maan ja kitna bhav khoge 😒</h1>
+    <div class="buttons">
+        <button class="yesBtn" style="left:100px;" onclick="nextScreen(5)">Yes 😌💘</button>
+    </div>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="screen5">
+    <div class="tenor-gif-embed" data-postid="8824691505375618737" data-share-method="host" data-aspect-ratio="1" data-width="100%"></div>
+    <h1>Hehe I knew it 😌💖</h1>
+    <div class="buttons">
+        <button class="yesBtn" style="left:100px;" onclick="finalScreen()">Continue 💕</button>
+    </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="screen" id="final">
+    <h1 class="glow">MRUDULA 💕</h1>
+    <h2>You were never escaping this 😈❤️</h2>
+</div>
+
+<!-- Tenor Script (ONLY ONCE) -->
+<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <script>
-const noBtn = document.getElementById("noBtn");
-const yesBtn = document.getElementById("yesBtn");
-const container = document.getElementById("buttonContainer");
-const loveMessage = document.getElementById("loveMessage");
-const question = document.getElementById("question");
-const musicFrame = document.getElementById("musicFrame");
+function nextScreen(num) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screen" + num).classList.add("active");
+}
 
-let yesSize = 18;
+function finalScreen() {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("final").classList.add("active");
 
-// Move NO button randomly
-noBtn.addEventListener("mouseenter", () => {
-
-    // Increase YES button size
-    yesSize += 6;
-    yesBtn.style.fontSize = yesSize + "px";
-    yesBtn.style.padding = (12 + yesSize/4) + "px " + (30 + yesSize/4) + "px";
-
-    const maxX = container.clientWidth - noBtn.offsetWidth;
-    const maxY = container.clientHeight - noBtn.offsetHeight;
-
-    const randomX = Math.random() * maxX;
-    const randomY = Math.random() * maxY;
-
-    noBtn.style.left = randomX + "px";
-    noBtn.style.top = randomY + "px";
-});
-
-// When YES is clicked
-yesBtn.addEventListener("click", () => {
-
-    question.style.display = "none";
-    container.style.display = "none";
-    loveMessage.style.display = "block";
-
-    // 🎵 Play Romantic Music
-    musicFrame.src = "https://www.youtube.com/embed/izGwDsrQ1eQ?autoplay=1";
-
-    // 🎉 Confetti Rain
-    const duration = 5000;
-    const end = Date.now() + duration;
-
-    (function frame() {
-        confetti({
-            particleCount: 5,
-            angle: 60,
-            spread: 55,
-            origin: { x: 0 }
-        });
-        confetti({
-            particleCount: 5,
-            angle: 120,
-            spread: 55,
-            origin: { x: 1 }
-        });
-
-        if (Date.now() < end) {
-            requestAnimationFrame(frame);
-        }
-    })();
-
-    // 💕 Floating Hearts
-    setInterval(() => {
-        const heart = document.createElement("div");
-        heart.innerHTML = "💖";
-        heart.style.position = "fixed";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.top = "100vh";
-        heart.style.fontSize = "24px";
-        heart.style.animation = "floatUp 4s linear forwards";
-        document.body.appendChild(heart);
-
-        setTimeout(() => heart.remove(), 4000);
-    }, 300);
-});
-
-// Heart animation
-const style = document.createElement('style');
-style.innerHTML = `
-@keyframes floatUp {
-    to {
-        transform: translateY(-120vh);
-        opacity: 0;
-    }
-}`;
-document.head.appendChild(style);
-
+    confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+}
 </script>
 
 </body>
